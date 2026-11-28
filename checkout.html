@@ -8,7 +8,7 @@
 </head>
 <body>
   <header>
-    <div class="logo">Celline China Products</div>
+    <a href="index.html" class="logo">Celline China Products</a>
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -17,13 +17,21 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+    <a href="cart.html" class="cart-icon" aria-label="View cart">🛒 <span class="cart-count">0</span></a>
   </header>
 
   <section class="checkout-section">
     <h1>Checkout</h1>
     <p>Please provide your details to complete your order.</p>
 
-    <form id="checkoutForm">
+    <div id="order-summary" class="order-summary"></div>
+
+    <form id="checkoutForm" name="order" method="POST" action="/thankyou" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="order" />
+      <input type="hidden" name="order-items" id="order-items" />
+      <input type="hidden" name="order-total" id="order-total" />
+      <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+
       <div class="form-group">
         <label for="name">Full Name</label>
         <input type="text" id="name" name="name" placeholder="Enter your full name" required />
@@ -62,6 +70,7 @@
         <p>After payment, click “Complete Order” below.</p>
       </div>
 
+      <p id="checkout-error" class="form-error" role="alert"></p>
       <button type="submit" class="btn">Complete Order</button>
     </form>
   </section>
@@ -70,24 +79,67 @@
     <p>© 2025 Celline China Imports | All Rights Reserved</p>
   </footer>
 
+  <script src="store.js"></script>
   <script>
-    // Show M-Pesa instructions when selected
+    const form = document.getElementById("checkoutForm");
+    const summary = document.getElementById("order-summary");
+    const errorEl = document.getElementById("checkout-error");
     const paymentSelect = document.getElementById("payment");
     const mpesaInfo = document.getElementById("mpesa-info");
 
-    paymentSelect.addEventListener("change", function() {
-      if (this.value === "mpesa") {
-        mpesaInfo.style.display = "block";
-      } else {
-        mpesaInfo.style.display = "none";
+    function renderSummary() {
+      const { items, total } = getCartDetails();
+      if (items.length === 0) {
+        summary.innerHTML = '<p class="empty-cart">Your cart is empty. <a href="shop.html">Browse products</a> before checking out.</p>';
+        form.style.display = "none";
+        return null;
       }
+      const list = document.createElement("ul");
+      items.forEach((i) => {
+        const li = document.createElement("li");
+        li.textContent = `${i.name} × ${i.quantity} — ${formatKES(i.subtotal)}`;
+        list.appendChild(li);
+      });
+      summary.innerHTML = "<h3>Your Order</h3>";
+      summary.appendChild(list);
+      const totalP = document.createElement("p");
+      totalP.innerHTML = "<strong>Total: " + formatKES(total) + "</strong>";
+      summary.appendChild(totalP);
+      return { items, total };
+    }
+
+    renderSummary();
+
+    // Show M-Pesa instructions when selected
+    paymentSelect.addEventListener("change", function () {
+      mpesaInfo.style.display = this.value === "mpesa" ? "block" : "none";
     });
 
-    // Handle checkout form submission
-    document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      alert("Thank you! Your order has been placed successfully.");
-      window.location.href = "thankyou.html";
+      errorEl.textContent = "";
+      const order = renderSummary();
+      if (!order) return;
+
+      document.getElementById("order-items").value = order.items
+        .map((i) => `${i.name} x${i.quantity} @ ${formatKES(i.price)} = ${formatKES(i.subtotal)}`)
+        .join("\n");
+      document.getElementById("order-total").value = formatKES(order.total);
+
+      const button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      button.textContent = "Placing order…";
+
+      submitNetlifyForm(form)
+        .then(() => {
+          clearCart();
+          window.location.href = "/thankyou";
+        })
+        .catch(() => {
+          errorEl.textContent = "Sorry, we couldn't place your order. Please try again or contact us on WhatsApp.";
+          button.disabled = false;
+          button.textContent = "Complete Order";
+        });
     });
   </script>
 </body>
