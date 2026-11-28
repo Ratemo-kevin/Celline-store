@@ -8,7 +8,7 @@
 </head>
 <body>
   <header>
-    <div class="logo">Celline China Products</div>
+    <a href="index.html" class="logo">Celline China Products</a>
     <nav>
       <ul>
         <li><a href="index.html" class="active">Home</a></li>
@@ -17,7 +17,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <div class="cart-icon">🛒 <span id="cart-count">0</span></div>
+    <a href="cart.html" class="cart-icon" aria-label="View cart">🛒 <span class="cart-count">0</span></a>
   </header>
 
   <!-- Hero Section -->
@@ -57,74 +57,9 @@
     <p>© 2025 Celline China Imports | All Rights Reserved</p>
   </footer>
 
+  <script src="store.js"></script>
   <script>
-  // Product data (24 products)
-  const products = [
-    { name: "Smartwatch", price: 25, image: "images/products/product1.jpg" },
-    { name: "Wireless Earbuds", price: 15, image: "images/products/product2.jpg" },
-    { name: "LED Ring Light", price: 30, image: "images/products/product3.jpg" },
-    { name: "Bluetooth Speaker", price: 22, image: "images/products/product4.jpg" },
-    { name: "Power Bank 20000mAh", price: 28, image: "images/products/product5.jpg" },
-    { name: "Mini Projector", price: 45, image: "images/products/product6.jpg" },
-    { name: "USB Rechargeable Fan", price: 12, image: "images/products/product7.jpg" },
-    { name: "Smart Home Bulb", price: 10, image: "images/products/product8.jpg" },
-    { name: "Wireless Keyboard", price: 18, image: "images/products/product9.jpg" },
-    { name: "LED Desk Lamp", price: 20, image: "images/products/product10.jpg" },
-    { name: "Phone Tripod", price: 14, image: "images/products/product11.jpg" },
-    { name: "Wireless Mouse", price: 9, image: "images/products/product12.jpg" },
-    { name: "Smart Door Lock", price: 40, image: "images/products/product13.jpg" },
-    { name: "LED Strip Lights", price: 16, image: "images/products/product14.jpg" },
-    { name: "Electric Kettle", price: 25, image: "images/products/product15.jpg" },
-    { name: "Rechargeable Torch", price: 13, image: "images/products/product16.jpg" },
-    { name: "Mini Blender", price: 30, image: "images/products/product17.jpg" },
-    { name: "Phone Holder", price: 8, image: "images/products/product18.jpg" },
-    { name: "Car Charger", price: 11, image: "images/products/product19.jpg" },
-    { name: "Bluetooth Headphones", price: 27, image: "images/products/product20.jpg" },
-    { name: "Security Camera", price: 55, image: "images/products/product21.jpg" },
-    { name: "Portable Juicer", price: 20, image: "images/products/product22.jpg" },
-    { name: "Solar Power Bank", price: 32, image: "images/products/product23.jpg" },
-    { name: "Smart Scale", price: 19, image: "images/products/product24.jpg" },
-  ];
-
-  const grid = document.getElementById("product-grid");
-
-  // Render products dynamically
-  products.forEach(product => {
-    const div = document.createElement("div");
-    div.classList.add("product-card");
-    div.innerHTML = `
-      <img src="${product.image}" alt="${product.name}" />
-      <h3>${product.name}</h3>
-      <p>$${product.price}</p>
-      <button onclick="addToCart('${product.name}', ${product.price}, '${product.image}')">Add to Cart</button>
-    `;
-    grid.appendChild(div);
-  });
-
-  // Add to cart logic
-  function addToCart(name, price, image) {
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const existing = cart.find(item => item.name === name);
-
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      cart.push({ name, price, image, quantity: 1 });
-    }
-
-    localStorage.setItem("cart", JSON.stringify(cart));
-    updateCartCount();
-    alert(`${name} added to your cart!`);
-  }
-
-  // Update cart count
-  function updateCartCount() {
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-      document.getElementById("cart-count").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-  }
-
-  // Initial update
-  updateCartCount();
+    renderProducts(document.getElementById("product-grid"), 8);
   </script>
 </body>
 </html>

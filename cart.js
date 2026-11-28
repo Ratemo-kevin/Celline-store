@@ -1,69 +1,52 @@
-// === Retrieve Cart from Local Storage ===
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
+// === Cart page ===
 const cartContainer = document.getElementById("cart-items");
 const totalEl = document.getElementById("cart-total");
 const cartSummary = document.querySelector(".cart-summary");
-const checkoutBtn = document.getElementById("checkout-btn");
 
-// === Render Cart Items ===
 function renderCart() {
+  const { items, total } = getCartDetails();
   cartContainer.innerHTML = "";
-  let total = 0;
 
-  // Handle empty cart
-  if (!cart || cart.length === 0) {
-    cartContainer.innerHTML = "<p>Your cart is empty.</p>";
-    if (cartSummary) cartSummary.style.display = "none";
+  if (items.length === 0) {
+    cartContainer.innerHTML =
+      '<p class="empty-cart">Your cart is empty. <a href="shop.html">Browse products</a></p>';
+    cartSummary.style.display = "none";
     return;
-  } else {
-    if (cartSummary) cartSummary.style.display = "block";
   }
+  cartSummary.style.display = "block";
 
-  // Loop through items
-  cart.forEach((item, index) => {
-    const itemTotal = item.price * item.quantity;
-    total += itemTotal;
-
-    const div = document.createElement("div");
-    div.classList.add("cart-item");
-    div.innerHTML = `
-      <img src="${item.image}" alt="${item.name}" class="cart-img">
+  items.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "cart-item";
+    row.innerHTML = `
+      <img src="${item.image}" alt="" class="cart-img">
       <div class="cart-info">
-        <h4>${item.name}</h4>
-        <p>Price: KES ${item.price}</p>
-        <p>Quantity: ${item.quantity}</p>
-        <p>Subtotal: KES ${(itemTotal).toFixed(2)}</p>
-        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        <h4></h4>
+        <p>Price: ${formatKES(item.price)}</p>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" data-action="dec" aria-label="Decrease quantity">−</button>
+          <span>${item.quantity}</span>
+          <button type="button" class="qty-btn" data-action="inc" aria-label="Increase quantity">+</button>
+        </div>
+        <p>Subtotal: <strong>${formatKES(item.subtotal)}</strong></p>
+        <button type="button" class="remove-btn" data-action="remove">Remove</button>
       </div>
     `;
-    cartContainer.appendChild(div);
+    row.querySelector("h4").textContent = item.name;
+    row.querySelector("img").alt = item.name;
+    row.addEventListener("click", (e) => {
+      const action = e.target.dataset.action;
+      if (action === "inc") setQuantity(item.id, item.quantity + 1);
+      else if (action === "dec") setQuantity(item.id, item.quantity - 1);
+      else if (action === "remove") setQuantity(item.id, 0);
+      else return;
+      renderCart();
+    });
+    cartContainer.appendChild(row);
   });
 
-  // Update total
-  totalEl.textContent = total.toFixed(2);
+  totalEl.textContent = formatKES(total);
 }
 
-// === Remove Item from Cart ===
-function removeItem(index) {
-  cart.splice(index, 1);
-  localStorage.setItem("cart", JSON.stringify(cart));
-  renderCart();
-}
-
-// === Proceed to Checkout ===
-if (checkoutBtn) {
-  checkoutBtn.addEventListener("click", () => {
-    if (cart.length === 0) {
-      alert("Your cart is empty!");
-      return;
-    }
-
-    // Optionally redirect to thank you or checkout page
-    alert("Proceeding to checkout...");
-    window.location.href = "thankyou.html";
-  });
-}
-
-// === Initial Render ===
+window.addEventListener("storage", (e) => { if (e.key === CART_KEY) renderCart(); });
 renderCart();
