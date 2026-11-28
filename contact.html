@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Celline China Products</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">Celline China Products</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="contact-section">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you! Fill out the form below or reach us directly via email or WhatsApp.</p>
+
+    <div class="contact-container">
+      <form id="contactForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="4" placeholder="Type your message here..." required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>Email: <a href="mailto:kebariratemo@gmail.com">kebariratemo@gmail.com</a></p>
+        <p>WhatsApp: <a href="https://wa.me/254795485006" target="_blank">+254 795 485 006</a></p>
+        <p>Join Our WhatsApp Group: <a href="https://chat.whatsapp.com/ID5uhVpzmS9HefISHEzDSI" target="_blank">Click here to join</a></p>
+        <p>Location: Guangzhou, China</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Celline China Imports | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Simple client-side feedback
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thank you for reaching out! We’ll get back to you soon.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

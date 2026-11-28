@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Celline China Products</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">Celline China Products</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="checkout-section">
+    <h1>Checkout</h1>
+    <p>Please provide your details to complete your order.</p>
+
+    <form id="checkoutForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number (for M-Pesa or delivery updates)</label>
+        <input type="tel" id="phone" name="phone" placeholder="+254..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Delivery Address</label>
+        <textarea id="address" name="address" rows="3" placeholder="Enter your delivery address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="payment">Payment Method</label>
+        <select id="payment" name="payment" required>
+          <option value="">Select Payment Method</option>
+          <option value="mpesa">M-Pesa</option>
+          <option value="paypal">PayPal</option>
+          <option value="bank">Bank Transfer</option>
+        </select>
+      </div>
+
+      <!-- Optional M-Pesa Instructions -->
+      <div id="mpesa-info" style="display: none; background: #f0f8f8; padding: 10px; border-radius: 5px; margin-top: 10px;">
+        <p><strong>M-Pesa Payment Instructions:</strong></p>
+        <p>Go to your M-Pesa Menu → Lipa na M-Pesa → Paybill.</p>
+        <p><b>Paybill:</b> 123456 | <b>Account:</b> Your Name</p>
+        <p>After payment, click “Complete Order” below.</p>
+      </div>
+
+      <button type="submit" class="btn">Complete Order</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Celline China Imports | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    // Show M-Pesa instructions when selected
+    const paymentSelect = document.getElementById("payment");
+    const mpesaInfo = document.getElementById("mpesa-info");
+
+    paymentSelect.addEventListener("change", function() {
+      if (this.value === "mpesa") {
+        mpesaInfo.style.display = "block";
+      } else {
+        mpesaInfo.style.display = "none";
+      }
+    });
+
+    // Handle checkout form submission
+    document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thank you! Your order has been placed successfully.");
+      window.location.href = "thankyou.html";
+    });
+  </script>
+</body>
+</html>
+
